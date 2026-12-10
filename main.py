@@ -9,34 +9,34 @@ The line is a rewrite of the "your session has expired, please log in
 again" notice, made as funny and as painful as possible.
 
 Copywriter method (25 candidates drafted, 5-pass edit, cut 25%):
-the winning angle is that the site remembers everything about you --
-your card, your cookies, your browsing history -- except you. The
-setup is a rule of three that never telegraphs the punchline; the
-punchline lands on the final words, "everything except you", and it
-stings because it is the exact shape of the loss: the site kept your
-money and your trail and forgot the person typing.
+the winning angle is the site's perfect, backwards memory -- it kept
+the one thing you never wanted kept (your password) and dropped the
+one thing you needed kept (your progress). The setup states the
+notice straight, then the colon opens a parallel contrast, and the
+punchline lands on the final words, "your progress doesn't", where
+the elided verb ("work") makes the reader finish the sentence --
+and finish their own lost work with it. Nothing restates the notice,
+nothing explains the joke, and every character earns its place:
+96 chars, one line, all ASCII.
 
 Draft (first pass):
-    "Your session has expired, please log in again. This site
-    remembers your card, your cookies, your browsing history --
-    just not you."
-Revision (second pass, genuine re-edit, not a retype): "just not you"
-undercut the list too early and left the sentence trailing off flat,
-so the tail was rebuilt: the list now runs to its full three items and
-the undercut moves to the very end -- "everything except you" -- so
-the joke lands on the final words, the setup no longer gives the
-punchline away, and nothing in the line restates the notice or
-explains the joke. The em dash before the punchline is the beat of
-silence that lets it land.
+    "Your session has expired. Please log in again, retype
+    everything you just wrote, and pretend this is fine."
+Revision (second pass, genuine re-edit, not a retype): "pretend this
+is fine" borrowed a meme and spent 22 characters shrugging instead
+of stinging, so the tail was rebuilt around the password/progress
+contrast -- the site remembering the credential and forgetting the
+work is a fresher, more specific observation, the parallel structure
+("still works" / "doesn't") is tighter, and the punchline now lands
+on the last two words instead of trailing off in a shrug.
 """
 
 import os
 import sys
 
 LINE = (
-    "Your session has expired, please log in again. This site "
-    "remembers your card, your cookies, your browsing history "
-    "\u2014 everything except you."
+    "Your session has expired. Please log in again: your password "
+    "still works, your progress doesn't."
 )
 
 
@@ -54,7 +54,7 @@ def main() -> int:
         print("entry must be exactly one line", file=sys.stderr)
         return 1
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+        f.write(text)
     return 0
 
 
