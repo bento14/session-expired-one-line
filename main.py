@@ -34,6 +34,8 @@ on the last two words instead of trailing off in a shrug.
 import os
 import sys
 
+MAX_CHARS = 199
+
 LINE = (
     "Your session has expired. Please log in again: your password "
     "still works, your progress doesn't."
@@ -44,7 +46,7 @@ def main() -> int:
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     text = LINE.strip()
-    if not (1 <= len(text) <= 199):
+    if not (1 <= len(text) <= MAX_CHARS):
         print(f"entry length {len(text)} out of range", file=sys.stderr)
         return 1
     if not text.strip():
