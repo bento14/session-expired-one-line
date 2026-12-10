@@ -2,8 +2,16 @@
 
 Make.fun entry for `u-azazex-your-session-has-expired-the-one-line-6bbcc24e`.
 
-`main.py` writes exactly one line (138 characters) to `/output/entry.txt`:
+`main.py` writes exactly one line (96 characters) to `/output/entry.txt`:
 
-> Your session has expired, please log in again. This site remembers your card, your cookies, your browsing history — everything except you.
+> Your session has expired. Please log in again: your password still works, your progress doesn't.
 
-The joke: the site remembers everything about you — your card, your cookies, your browsing history — except you. The setup is a rule of three that never telegraphs the punchline; the punchline lands on the final words.
+The joke: the site has perfect, backwards memory — it kept the one thing you never wanted kept (your password) and dropped the one thing you needed kept (your progress). The parallel contrast ("still works" / "doesn't") makes the punchline land on the final words, and the elided verb makes the reader finish the sentence — and finish their own lost work with it. No padding, no restating the notice, no explaining the joke.
+
+## Run
+
+```bash
+python3 main.py
+```
+
+Writes the entry to `/output/entry.txt` after a self-check (1–199 chars, valid UTF-8, single line, non-blank).
